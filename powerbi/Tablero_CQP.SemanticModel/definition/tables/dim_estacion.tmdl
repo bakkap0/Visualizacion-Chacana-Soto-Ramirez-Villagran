@@ -1,0 +1,42 @@
+table dim_estacion
+	lineageTag: 394e5fd2-ef16-450a-8ae9-87c28f4d1501
+
+	column estacion
+		dataType: string
+		lineageTag: 03684ad3-b113-4e0a-8813-9d01faf78344
+		summarizeBy: none
+		sourceColumn: estacion
+		sortByColumn: orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column comuna
+		dataType: string
+		lineageTag: 93eacb83-1b5a-4c2c-bc61-1637f8f1e2ce
+		summarizeBy: none
+		sourceColumn: comuna
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: d9d4b58a-7bca-43b6-a425-7335e0a1865b
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_estacion = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "dim_estacion", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"estacion", type text}, {"comuna", type text}, {"orden", Int64.Type}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

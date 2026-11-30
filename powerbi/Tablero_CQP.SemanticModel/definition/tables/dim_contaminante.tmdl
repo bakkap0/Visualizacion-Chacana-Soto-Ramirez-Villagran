@@ -1,0 +1,42 @@
+table dim_contaminante
+	lineageTag: cf004f93-4a31-401e-9644-88d3ada8f193
+
+	column contaminante
+		dataType: string
+		lineageTag: aa78925c-3324-4194-8a8f-3c4675e0bde5
+		summarizeBy: none
+		sourceColumn: contaminante
+		sortByColumn: orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidad
+		dataType: string
+		lineageTag: 572a4ea2-fe19-4c32-8472-ed09e824b189
+		summarizeBy: none
+		sourceColumn: unidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e9978a1-6264-42b2-a72d-49878287eed7
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_contaminante = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "dim_contaminante", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"contaminante", type text}, {"unidad", type text}, {"orden", Int64.Type}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

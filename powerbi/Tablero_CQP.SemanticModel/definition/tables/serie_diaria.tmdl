@@ -1,0 +1,57 @@
+table serie_diaria
+	lineageTag: bae5cffc-c6eb-4ab8-af78-fc205de3879d
+
+	column estacion
+		dataType: string
+		lineageTag: 6256d39d-ecd0-4b0b-9042-718c22b6d415
+		summarizeBy: none
+		sourceColumn: estacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: f968676d-8cba-4024-8842-d6bd851271a7
+		summarizeBy: none
+		sourceColumn: fecha
+
+		variation Variation
+			isDefault
+			relationship: 9d8b075d-33a0-45e0-9799-725d18ba0d81
+			defaultHierarchy: LocalDateTable_114ef1c0-82b7-482e-a2d7-fce3237b7fed.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column media
+		dataType: double
+		formatString: 0.0
+		lineageTag: 26312163-c83e-4e58-bb1c-f1c02d143591
+		summarizeBy: sum
+		sourceColumn: media
+
+		annotation SummarizationSetBy = Automatic
+
+	column contaminante
+		dataType: string
+		lineageTag: 6bb2ffb3-912c-4ac5-a6f9-e8b51d26f8a2
+		summarizeBy: none
+		sourceColumn: contaminante
+
+		annotation SummarizationSetBy = Automatic
+
+	partition serie_diaria = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "serie_diaria", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"estacion", type text}, {"fecha", type date}, {"media", type number}, {"contaminante", type text}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,248 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "p2datos_tab",
+  "position": {
+    "x": 410,
+    "y": 720,
+    "z": 5,
+    "height": 320,
+    "width": 1470,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_estacion"
+                    }
+                  },
+                  "Property": "estacion"
+                }
+              },
+              "queryRef": "dim_estacion.estacion",
+              "nativeQueryRef": "Estación",
+              "displayName": "Estación",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "resumen_estacion"
+                        }
+                      },
+                      "Property": "n"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(resumen_estacion.n)",
+              "nativeQueryRef": "Horas comunes",
+              "displayName": "Horas comunes"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "resumen_estacion"
+                        }
+                      },
+                      "Property": "media"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(resumen_estacion.media)",
+              "nativeQueryRef": "Media",
+              "displayName": "Media"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "resumen_estacion"
+                        }
+                      },
+                      "Property": "mediana"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(resumen_estacion.mediana)",
+              "nativeQueryRef": "Mediana",
+              "displayName": "Mediana"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "resumen_estacion"
+                        }
+                      },
+                      "Property": "p95"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(resumen_estacion.p95)",
+              "nativeQueryRef": "P95",
+              "displayName": "P95"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "resumen_estacion"
+                        }
+                      },
+                      "Property": "maximo"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(resumen_estacion.maximo)",
+              "nativeQueryRef": "Máximo",
+              "displayName": "Máximo"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Resumen sobre horas comunes a las cuatro estaciones'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

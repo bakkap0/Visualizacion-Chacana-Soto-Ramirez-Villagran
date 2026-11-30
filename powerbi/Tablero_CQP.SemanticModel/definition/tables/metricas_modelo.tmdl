@@ -1,0 +1,68 @@
+table metricas_modelo
+	lineageTag: ef4de908-9804-4975-8475-c695e0897d49
+
+	column modelo
+		dataType: string
+		lineageTag: c0d40cf9-837b-4bfa-b92a-4b99ad0dfd1e
+		summarizeBy: none
+		sourceColumn: modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 3890cc7d-dd73-410b-a2c7-918df9320c12
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAE
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1d89ed95-4c32-4df1-b31f-a1aa6e6fd075
+		summarizeBy: sum
+		sourceColumn: MAE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RMSE
+		dataType: double
+		formatString: 0.00
+		lineageTag: b81c0524-5de7-4f9d-be9a-5469eee91844
+		summarizeBy: sum
+		sourceColumn: RMSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAPE
+		dataType: double
+		formatString: 0.0
+		lineageTag: 776398cb-0591-4f02-89ae-df2b710b9228
+		summarizeBy: sum
+		sourceColumn: MAPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column R2
+		dataType: double
+		formatString: 0.000
+		lineageTag: 796f9922-b081-49e9-9e0a-76f019b23f2f
+		summarizeBy: sum
+		sourceColumn: R2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition metricas_modelo = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "metricas_modelo", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"modelo", type text}, {"tipo", type text}, {"MAE", type number}, {"RMSE", type number}, {"MAPE", type number}, {"R2", type number}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

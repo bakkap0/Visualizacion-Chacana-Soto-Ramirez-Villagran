@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "p4cierre_c1",
+  "position": {
+    "x": 660,
+    "y": 150,
+    "z": 3,
+    "height": 220,
+    "width": 580,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Qué logra el modelo",
+                    "textStyle": {
+                      "fontSize": "21pt",
+                      "color": "#007E70",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Random Forest: MAE 2,87 µg/m³ en 2025. RMSE 61 % menor que la media y 6 % menor que una regresión de una variable.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

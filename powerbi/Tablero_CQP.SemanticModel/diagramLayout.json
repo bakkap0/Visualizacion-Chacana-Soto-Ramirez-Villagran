@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 339.85755178640323,
+            "y": -50
+          },
+          "nodeIndex": "cobertura_mensual",
+          "nodeLineageTag": "63def57f-3ee5-4d7e-beec-fec2b27c5877",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.5873712825242,
+            "y": 443.37841697760041
+          },
+          "nodeIndex": "dim_contaminante",
+          "nodeLineageTag": "cf004f93-4a31-401e-9644-88d3ada8f193",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 688.24291641952993,
+            "y": 514.45975310554991
+          },
+          "nodeIndex": "dim_estacion",
+          "nodeLineageTag": "394e5fd2-ef16-450a-8ae9-87c28f4d1501",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 439.07652773293233,
+            "y": 957.00714441644823
+          },
+          "nodeIndex": "mes_hora",
+          "nodeLineageTag": "430149d8-dc26-46e1-95e1-8458298e87bc",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1211.6670409027975,
+            "y": 491.503572208224
+          },
+          "nodeIndex": "metricas_modelo",
+          "nodeLineageTag": "ef4de908-9804-4975-8475-c695e0897d49",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 58.940009754711127,
+            "y": 649.792348650808
+          },
+          "nodeIndex": "perfil_horario",
+          "nodeLineageTag": "7542218c-279e-4b99-b288-1f57cad27f87",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 977.66704090279745,
+            "y": 632.38934031921144
+          },
+          "nodeIndex": "pred_diaria_2025",
+          "nodeLineageTag": "d31ab619-796c-4f9a-a221-a6e03bd5aea2",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 134.89906167844424
+          },
+          "nodeIndex": "resumen_estacion",
+          "nodeLineageTag": "b7d311dc-af1c-4eba-ade9-875a9c4bc402",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 626.01035745401327,
+            "y": 285.32047591621972
+          },
+          "nodeIndex": "serie_diaria",
+          "nodeLineageTag": "bae5cffc-c6eb-4ab8-af78-fc205de3879d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 728.96172429876185,
+            "y": 863.12345865622069
+          },
+          "nodeIndex": "viento_spearman",
+          "nodeLineageTag": "992d61f6-9110-4dd0-910c-b89c32ab99b5",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

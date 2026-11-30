@@ -1,0 +1,32 @@
+model Model
+	culture: es-CL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_estacion","dim_contaminante","resumen_estacion","perfil_horario","mes_hora","cobertura_mensual","serie_diaria","metricas_modelo","pred_diaria_2025","viento_spearman"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_estacion
+ref table dim_contaminante
+ref table resumen_estacion
+ref table perfil_horario
+ref table mes_hora
+ref table cobertura_mensual
+ref table serie_diaria
+ref table metricas_modelo
+ref table pred_diaria_2025
+ref table viento_spearman
+ref table DateTableTemplate_f1d9cf7f-0487-474d-b7b7-b02e26cc5d19
+ref table LocalDateTable_b8a1dd82-a93c-4612-b83f-bb1e9b757de4
+ref table LocalDateTable_114ef1c0-82b7-482e-a2d7-fce3237b7fed
+ref table LocalDateTable_29aa82a1-b200-4116-8e1f-6226c838dcc7
+
+ref cultureInfo es-CL
+

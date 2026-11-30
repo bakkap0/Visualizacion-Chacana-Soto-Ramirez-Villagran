@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "p3hallazgos_hint",
+  "position": {
+    "x": 40,
+    "y": 400,
+    "z": 3,
+    "height": 640,
+    "width": 300,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cómo leerlo",
+                    "textStyle": {
+                      "fontSize": "21pt",
+                      "color": "#172E3A",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "MP2.5: Ventanas 16, La Greda y Centro Quintero 13, Concón 12 µg/m³.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "En Ventanas la mediana sube de 10 (07:00) a 24 µg/m³ (14:00).",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Con SO₂ el primer lugar pasa a Concón (3,62 ppb).",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "El viento se asocia en sentidos opuestos según estación: no es causa.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

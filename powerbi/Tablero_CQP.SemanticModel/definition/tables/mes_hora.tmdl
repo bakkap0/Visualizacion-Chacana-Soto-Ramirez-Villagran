@@ -1,0 +1,59 @@
+table mes_hora
+	lineageTag: 430149d8-dc26-46e1-95e1-8458298e87bc
+
+	column estacion
+		dataType: string
+		lineageTag: e33cc0c5-35c1-45bd-839b-588603d9b981
+		summarizeBy: none
+		sourceColumn: estacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: e16dba68-9698-4f58-bcf1-2a241ca382b1
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 74c009f2-6d54-4dbd-85d1-66558c8a5988
+		summarizeBy: none
+		sourceColumn: hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column mediana
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8035222b-3c93-4c2f-b045-38e573198126
+		summarizeBy: sum
+		sourceColumn: mediana
+
+		annotation SummarizationSetBy = Automatic
+
+	column contaminante
+		dataType: string
+		lineageTag: 378f83c8-45da-4a9e-b673-7cf01e47ac25
+		summarizeBy: none
+		sourceColumn: contaminante
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mes_hora = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "mes_hora", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"estacion", type text}, {"mes", Int64.Type}, {"hora", Int64.Type}, {"mediana", type number}, {"contaminante", type text}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+
