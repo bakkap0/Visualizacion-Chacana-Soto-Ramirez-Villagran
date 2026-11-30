@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "p1motivacion_why",
+  "position": {
+    "x": 1180,
+    "y": 370,
+    "z": 6,
+    "height": 660,
+    "width": 700,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Por qué importa",
+                    "textStyle": {
+                      "fontSize": "23pt",
+                      "color": "#172E3A",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Zona industrial costera con termoeléctricas, refinerías y fundiciones.",
+                    "textStyle": {
+                      "fontSize": "17pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Episodios recurrentes de contaminación e intoxicaciones masivas desde 2018.",
+                    "textStyle": {
+                      "fontSize": "17pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Plan de Descontaminación (PPDA) vigente desde 2019.",
+                    "textStyle": {
+                      "fontSize": "17pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Variables",
+                    "textStyle": {
+                      "fontSize": "23pt",
+                      "color": "#172E3A",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "X: estación, hora, mes, rezagos de MP2.5, MP10, SO₂ y viento.",
+                    "textStyle": {
+                      "fontSize": "17pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Y: MP2.5 horario en µg/m³.",
+                    "textStyle": {
+                      "fontSize": "17pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Fuente: SINCA (MMA), descarga del 4-10-2026. Datos no validados.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

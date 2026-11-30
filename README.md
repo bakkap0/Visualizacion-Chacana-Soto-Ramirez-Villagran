@@ -1,5 +1,9 @@
 # Proyecto de calidad del aire CQP, 2023–2025
 
+## Presentación final
+
+El tablero de Power BI está en `powerbi/Tablero_CQP.pbix`. La página **Modelo predictivo** de Streamlit compara el Random Forest con las referencias y permite obtener predicciones al modificar las entradas. Las instrucciones de ejecución, los resultados y la configuración del proyecto editable de Power BI están en `LEEME_FINAL.md`.
+
 ## Avance 2: EDA y Streamlit
 
 El notebook ejecutado está en `notebooks/02_eda.ipynb`, los hallazgos en `reports/hallazgos.md` y la aplicación en `app/app.py`. Tiene tres páginas: Contexto y calidad de datos, Exploración de concentraciones y Patrones y análisis de la pregunta. Incluye siete gráficos Plotly y filtros de contaminante, estaciones, fechas, horas comunes y meteorología.

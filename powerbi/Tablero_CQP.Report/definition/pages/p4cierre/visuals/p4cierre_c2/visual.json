@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "p4cierre_c2",
+  "position": {
+    "x": 1280,
+    "y": 150,
+    "z": 4,
+    "height": 220,
+    "width": 580,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Qué limita",
+                    "textStyle": {
+                      "fontSize": "21pt",
+                      "color": "#B4552D",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Subestima los picos (≥ 40 µg/m³) y los datos de MP2.5 no están validados. Sirve para priorizar estaciones, no para alertas.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

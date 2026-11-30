@@ -1,0 +1,50 @@
+table viento_spearman
+	lineageTag: 992d61f6-9110-4dd0-910c-b89c32ab99b5
+
+	column estacion
+		dataType: string
+		lineageTag: 4a448c62-d879-40e8-a47f-f197215b3fb2
+		summarizeBy: none
+		sourceColumn: estacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column contaminante
+		dataType: string
+		lineageTag: 226a480e-cb58-40f5-b1d8-c3f43d743141
+		summarizeBy: none
+		sourceColumn: contaminante
+
+		annotation SummarizationSetBy = Automatic
+
+	column spearman
+		dataType: double
+		formatString: 0.00
+		lineageTag: d9c0b4d4-1536-42bf-acef-82c0a99ff862
+		summarizeBy: sum
+		sourceColumn: spearman
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pares
+		dataType: int64
+		formatString: 0
+		lineageTag: c5069927-a22d-4148-bf55-6defab33c88d
+		summarizeBy: sum
+		sourceColumn: n_pares
+
+		annotation SummarizationSetBy = Automatic
+
+	partition viento_spearman = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "viento_spearman", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"estacion", type text}, {"contaminante", type text}, {"spearman", type number}, {"n_pares", Int64.Type}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

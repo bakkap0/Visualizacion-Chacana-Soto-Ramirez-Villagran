@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "p4cierre_c0",
+  "position": {
+    "x": 40,
+    "y": 150,
+    "z": 2,
+    "height": 220,
+    "width": 580,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Qué revelan los datos",
+                    "textStyle": {
+                      "fontSize": "21pt",
+                      "color": "#007E70",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ventanas tiene el MP2.5 más alto y un pico a mediodía. Cada contaminante ordena distinto a las estaciones.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#4A5A63",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

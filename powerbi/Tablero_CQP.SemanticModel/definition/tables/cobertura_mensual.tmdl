@@ -1,0 +1,75 @@
+table cobertura_mensual
+	lineageTag: 63def57f-3ee5-4d7e-beec-fec2b27c5877
+
+	column estacion
+		dataType: string
+		lineageTag: cc4f5764-8eb7-4cc5-aacf-007c162b79d0
+		summarizeBy: none
+		sourceColumn: estacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 4957de19-9dc7-4259-8b88-599c30437ae0
+		summarizeBy: none
+		sourceColumn: periodo
+
+		variation Variation
+			isDefault
+			relationship: 4746fd9e-0e10-43c6-b4ce-a4f0f7fd1955
+			defaultHierarchy: LocalDateTable_b8a1dd82-a93c-4612-b83f-bb1e9b757de4.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column n
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a30a566-d6fb-4288-983d-a7bd4315fea4
+		summarizeBy: sum
+		sourceColumn: n
+
+		annotation SummarizationSetBy = Automatic
+
+	column esperadas
+		dataType: int64
+		formatString: 0
+		lineageTag: 40434eb6-df1e-4961-814f-f44da9ce465b
+		summarizeBy: sum
+		sourceColumn: esperadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column cobertura_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: dbae8022-d665-454b-bd9d-75c9be2f9f13
+		summarizeBy: sum
+		sourceColumn: cobertura_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column contaminante
+		dataType: string
+		lineageTag: a1ff9a26-10e1-4cb8-9b8f-f0880a589935
+		summarizeBy: none
+		sourceColumn: contaminante
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cobertura_mensual = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "cobertura_mensual", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"estacion", type text}, {"periodo", type date}, {"n", Int64.Type}, {"esperadas", Int64.Type}, {"cobertura_pct", type number}, {"contaminante", type text}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

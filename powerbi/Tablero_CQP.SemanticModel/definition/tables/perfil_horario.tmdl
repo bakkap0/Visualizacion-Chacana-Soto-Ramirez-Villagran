@@ -1,0 +1,50 @@
+table perfil_horario
+	lineageTag: 7542218c-279e-4b99-b288-1f57cad27f87
+
+	column estacion
+		dataType: string
+		lineageTag: ff4a8b1e-b4b0-4308-b8e7-ce9377c884ba
+		summarizeBy: none
+		sourceColumn: estacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 145bd4f8-5f07-49b1-ba22-bc0fa3d6b573
+		summarizeBy: none
+		sourceColumn: hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column mediana
+		dataType: double
+		formatString: 0.0
+		lineageTag: f701c45c-a673-46ac-80a1-49889864b9f1
+		summarizeBy: sum
+		sourceColumn: mediana
+
+		annotation SummarizationSetBy = Automatic
+
+	column contaminante
+		dataType: string
+		lineageTag: 65c2b740-037a-40f5-8d27-139ae75cc57f
+		summarizeBy: none
+		sourceColumn: contaminante
+
+		annotation SummarizationSetBy = Automatic
+
+	partition perfil_horario = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "perfil_horario", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"estacion", type text}, {"hora", Int64.Type}, {"mediana", type number}, {"contaminante", type text}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

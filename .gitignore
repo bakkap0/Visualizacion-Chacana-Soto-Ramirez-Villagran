@@ -4,6 +4,10 @@ __pycache__/
 .ipynb_checkpoints/
 .streamlit/secrets.toml
 .env
+
+# Archivos locales de Power BI
+**/.pbi/
+powerbi/_to_delete/
  
 # Datos pesados: se reconstruyen con src/descargar.py y src/preparar.py 
 data/raw/*.txt 

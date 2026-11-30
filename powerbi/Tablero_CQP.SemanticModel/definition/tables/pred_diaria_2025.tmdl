@@ -1,0 +1,58 @@
+table pred_diaria_2025
+	lineageTag: d31ab619-796c-4f9a-a221-a6e03bd5aea2
+
+	column estacion
+		dataType: string
+		lineageTag: 6501146d-5af8-480c-8ffa-5648be8e5335
+		summarizeBy: none
+		sourceColumn: estacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: ea5b3a13-4b91-428d-92ff-bdc916452d82
+		summarizeBy: none
+		sourceColumn: fecha
+
+		variation Variation
+			isDefault
+			relationship: f9b7ab15-893b-48c1-93b2-754555f6f942
+			defaultHierarchy: LocalDateTable_29aa82a1-b200-4116-8e1f-6226c838dcc7.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column real
+		dataType: double
+		formatString: 0.0
+		lineageTag: ba5f9075-ee27-4d26-a4d8-a787624b15e9
+		summarizeBy: sum
+		sourceColumn: real
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicho
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4729ccbe-d725-4387-9528-0ad42b2cfd33
+		summarizeBy: sum
+		sourceColumn: predicho
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pred_diaria_2025 = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "pred_diaria_2025", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"estacion", type text}, {"fecha", type date}, {"real", type number}, {"predicho", type number}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

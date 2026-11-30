@@ -1,0 +1,67 @@
+relationship AutoDetected_be17f5e0-ac69-4aa5-bf20-72bcb3bd430a
+	fromColumn: resumen_estacion.estacion
+	toColumn: dim_estacion.estacion
+
+relationship AutoDetected_0f705302-80c2-4788-9c38-3b32301e173a
+	fromColumn: perfil_horario.estacion
+	toColumn: dim_estacion.estacion
+
+relationship AutoDetected_b35c12b9-e824-4f66-af2a-f45491ac810d
+	fromColumn: mes_hora.estacion
+	toColumn: dim_estacion.estacion
+
+relationship AutoDetected_9e588494-a55e-4f00-8773-fbb2f2a9be4f
+	fromColumn: cobertura_mensual.estacion
+	toColumn: dim_estacion.estacion
+
+relationship AutoDetected_c34d7e2d-c827-47f3-ac41-61f9828c8649
+	fromColumn: serie_diaria.estacion
+	toColumn: dim_estacion.estacion
+
+relationship AutoDetected_43718446-ca91-4eb4-b45f-befe8e83d435
+	fromColumn: pred_diaria_2025.estacion
+	toColumn: dim_estacion.estacion
+
+relationship AutoDetected_3dbe7fb1-b5a2-4f17-8eaa-13d262e57991
+	fromColumn: viento_spearman.estacion
+	toColumn: dim_estacion.estacion
+
+relationship AutoDetected_e1d92071-13c7-449d-898a-8235f02d418b
+	fromColumn: resumen_estacion.contaminante
+	toColumn: dim_contaminante.contaminante
+
+relationship AutoDetected_9ab8c306-734e-4628-a319-b54e62c4802a
+	fromColumn: perfil_horario.contaminante
+	toColumn: dim_contaminante.contaminante
+
+relationship AutoDetected_aa7ab9d9-766f-4192-975f-6d3f9e4f2c4f
+	fromColumn: mes_hora.contaminante
+	toColumn: dim_contaminante.contaminante
+
+relationship AutoDetected_5c2e8f32-4d69-41a1-a9d2-3ac727e5f6c2
+	fromColumn: cobertura_mensual.contaminante
+	toColumn: dim_contaminante.contaminante
+
+relationship AutoDetected_f0bfbd30-c2bd-41b0-a61e-5931ea8a4bde
+	fromColumn: serie_diaria.contaminante
+	toColumn: dim_contaminante.contaminante
+
+relationship AutoDetected_d50a25df-7be4-43f0-a7db-55da6b83167a
+	fromColumn: viento_spearman.contaminante
+	toColumn: dim_contaminante.contaminante
+
+relationship 4746fd9e-0e10-43c6-b4ce-a4f0f7fd1955
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cobertura_mensual.periodo
+	toColumn: LocalDateTable_b8a1dd82-a93c-4612-b83f-bb1e9b757de4.Date
+
+relationship 9d8b075d-33a0-45e0-9799-725d18ba0d81
+	joinOnDateBehavior: datePartOnly
+	fromColumn: serie_diaria.fecha
+	toColumn: LocalDateTable_114ef1c0-82b7-482e-a2d7-fce3237b7fed.Date
+
+relationship f9b7ab15-893b-48c1-93b2-754555f6f942
+	joinOnDateBehavior: datePartOnly
+	fromColumn: pred_diaria_2025.fecha
+	toColumn: LocalDateTable_29aa82a1-b200-4116-8e1f-6226c838dcc7.Date
+

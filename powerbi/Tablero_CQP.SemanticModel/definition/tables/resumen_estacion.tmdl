@@ -1,0 +1,86 @@
+table resumen_estacion
+	lineageTag: b7d311dc-af1c-4eba-ade9-875a9c4bc402
+
+	column estacion
+		dataType: string
+		lineageTag: c5cf7f24-a471-4ae5-ac87-2994f2b21dc5
+		summarizeBy: none
+		sourceColumn: estacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column n
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f4036db-b41e-4ac0-bc9c-da3bc45dff35
+		summarizeBy: sum
+		sourceColumn: n
+
+		annotation SummarizationSetBy = Automatic
+
+	column media
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1ecf50b8-c13c-4820-9963-3e1e3a16f0c4
+		summarizeBy: sum
+		sourceColumn: media
+
+		annotation SummarizationSetBy = Automatic
+
+	column mediana
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8e6b0294-6d70-46ac-833e-d5aed3164db6
+		summarizeBy: sum
+		sourceColumn: mediana
+
+		annotation SummarizationSetBy = Automatic
+
+	column maximo
+		dataType: double
+		formatString: 0.0
+		lineageTag: 256b93f1-4e25-4c6a-908a-0d16eaf5da59
+		summarizeBy: sum
+		sourceColumn: maximo
+
+		annotation SummarizationSetBy = Automatic
+
+	column p95
+		dataType: double
+		formatString: 0.0
+		lineageTag: 826e85dc-0df8-416e-9cc0-c1b99f040407
+		summarizeBy: sum
+		sourceColumn: p95
+
+		annotation SummarizationSetBy = Automatic
+
+	column contaminante
+		dataType: string
+		lineageTag: 0f947272-6d09-447c-b182-501bfa2d2836
+		summarizeBy: none
+		sourceColumn: contaminante
+
+		annotation SummarizationSetBy = Automatic
+
+	column horas_comunes
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cc9caa0-80d2-4ead-81e3-0a162602c9c3
+		summarizeBy: sum
+		sourceColumn: horas_comunes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition resumen_estacion = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Users\fksot\Desktop\dataset_cqp\powerbi\datos_powerbi_cqp.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "resumen_estacion", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"estacion", type text}, {"n", Int64.Type}, {"media", type number}, {"mediana", type number}, {"maximo", type number}, {"p95", type number}, {"contaminante", type text}, {"horas_comunes", Int64.Type}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+
